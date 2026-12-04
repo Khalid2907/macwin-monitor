@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <psapi.h>
 #include <numeric>
+#include <vector>
 
 namespace wd {
 
