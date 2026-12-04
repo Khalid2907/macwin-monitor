@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "serviceType": "_wirelessdisplay._tcp.local.",
+  "defaultSignalingPort": 49820,
+  "hysteresis": {
+    "downgradeSustainedCongestionMs": 1500,
+    "upgradeStableCleanWindowMs": 8000,
+    "packetLossDegradedThresholdRatio": 0.02,
+    "packetLossSevereThresholdRatio": 0.05,
+    "rttDegradedThresholdMs": 25.0,
+    "decodeTimeBudgetRatio": 0.80,
+    "receiverQueueHighWatermark": 3
+  },
+  "profiles": [
+    {
+      "id": "maximum",
+      "displayName": "Maximum Quality",
+      "streamWidth": 2560,
+      "streamHeight": 1440,
+      "fps": 60,
+      "minBitrateBps": 20000000,
+      "defaultBitrateBps": 28000000,
+      "maxBitrateBps": 35000000,
+      "keyframeIntervalSec": 2.0
+    },
+    {
+      "id": "recommended",
+      "displayName": "Recommended (1080p60)",
+      "streamWidth": 1920,
+      "streamHeight": 1080,
+      "fps": 60,
+      "minBitrateBps": 10000000,
+      "defaultBitrateBps": 15000000,
+      "maxBitrateBps": 20000000,
+      "keyframeIntervalSec": 1.5
+    },
+    {
+      "id": "balanced",
+      "displayName": "Balanced (1080p30 Sharp Text)",
+      "streamWidth": 1920,
+      "streamHeight": 1080,
+      "fps": 30,
+      "minBitrateBps": 6000000,
+      "defaultBitrateBps": 8000000,
+      "maxBitrateBps": 10000000,
+      "keyframeIntervalSec": 1.5
+    },
+    {
+      "id": "low_performance",
+      "displayName": "Low Performance (720p60)",
+      "streamWidth": 1280,
+      "streamHeight": 720,
+      "fps": 60,
+      "minBitrateBps": 4000000,
+      "defaultBitrateBps": 6000000,
+      "maxBitrateBps": 8000000,
+      "keyframeIntervalSec": 1.5
+    },
+    {
+      "id": "recovery",
+      "displayName": "Recovery (720p30)",
+      "streamWidth": 1280,
+      "streamHeight": 720,
+      "fps": 30,
+      "minBitrateBps": 2000000,
+      "defaultBitrateBps": 3000000,
+      "maxBitrateBps": 4000000,
+      "keyframeIntervalSec": 1.0
+    }
+  ]
+}

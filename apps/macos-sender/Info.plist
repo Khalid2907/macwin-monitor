@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>com.wirelessdisplay.macos-sender</string>
+    <key>CFBundleName</key>
+    <string>Wireless Extended Display</string>
+    <key>CFBundleDisplayName</key>
+    <string>Wireless Extended Display</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>Wireless Extended Display captures only your designated secondary extended display to stream it to your paired Windows monitor.</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>Wireless Extended Display discovers and connects to your paired Windows receiver over your private local network without internet access.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_wirelessdisplay._tcp</string>
+    </array>
+</dict>
+</plist>

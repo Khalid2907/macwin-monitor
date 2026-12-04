@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WirelessDisplay Control Protocol v1",
+  "type": "object",
+  "messageTypes": [
+    "client_hello",
+    "server_hello",
+    "pair_request",
+    "pair_response",
+    "trust_auth",
+    "receiver_capabilities",
+    "session_config",
+    "sdp_offer",
+    "sdp_answer",
+    "ice_candidate",
+    "heartbeat",
+    "telemetry_report",
+    "stream_reconfigure",
+    "keyframe_request",
+    "session_teardown"
+  ]
+}

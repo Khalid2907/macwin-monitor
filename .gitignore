@@ -1,0 +1,20 @@
+# Build & dependency directories
+.deps/
+.build/
+build/
+dist/
+out/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+
+# macOS / Windows artifacts
+.DS_Store
+*.dSYM/
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.dll
+*.app

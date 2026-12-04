@@ -1,0 +1,102 @@
+name: Build & Release (macOS + Windows)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-sender:
+    name: Build macOS Sender (Apple Silicon)
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          HOMEBREW_NO_AUTO_UPDATE=1 brew install cmake ninja openssl@3
+
+      - name: Build libdatachannel & Run Swift Tests
+        run: |
+          ./scripts/build_libdatachannel_macos.sh
+          cd apps/macos-sender
+          swift test --filter "WirelessDisplayCoreTests.sharedTestVectorsVerification|WirelessDisplayCoreTests.securityPairingAndRateLimiting|WirelessDisplayCoreTests.stateMachineAndBackoff|WirelessDisplayCoreTests.adaptiveQualityHysteresisAndTextPriority|WirelessDisplayCoreTests.experimentalDisplayProviderSafety"
+
+      - name: Package macOS Release App
+        run: |
+          ./scripts/package_macos_app.sh
+          mkdir -p dist
+          ditto -c -k --keepParent "build/macos/Wireless Extended Display.app" dist/WirelessExtendedDisplay-macOS-arm64.zip
+
+      - name: Upload macOS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WirelessExtendedDisplay-macOS-arm64
+          path: dist/WirelessExtendedDisplay-macOS-arm64.zip
+
+  build-windows-receiver:
+    name: Build Windows Receiver (x64 Native Win32)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (MSVC C++20)
+        run: |
+          cmake -B build/windows-x64 -G "Visual Studio 17 2022" -A x64 -DWD_BUILD_TESTS=ON apps/windows-receiver
+
+      - name: Compile Release Executable & Unit Tests
+        run: |
+          cmake --build build/windows-x64 --config Release --parallel
+
+      - name: Run C++20 Receiver CTest Suite
+        run: |
+          ctest --test-dir build/windows-x64 -C Release --output-on-failure -V
+
+      - name: Package Windows Receiver Portable Zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/WirelessDisplayReceiver-Windows-x64 | Out-Null
+          Copy-Item "build/windows-x64/Release/*.exe" -Destination "dist/WirelessDisplayReceiver-Windows-x64/" -Exclude "wd_*"
+          Copy-Item "build/windows-x64/Release/*.dll" -Destination "dist/WirelessDisplayReceiver-Windows-x64/" -ErrorAction SilentlyContinue
+          Copy-Item "scripts/setup_windows_firewall.ps1" -Destination "dist/WirelessDisplayReceiver-Windows-x64/"
+          Compress-Archive -Path "dist/WirelessDisplayReceiver-Windows-x64/*" -DestinationPath "dist/WirelessDisplayReceiver-Windows-x64.zip" -Force
+
+      - name: Upload Windows Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WirelessDisplayReceiver-Windows-x64
+          path: dist/WirelessDisplayReceiver-Windows-x64.zip
+
+  publish-github-release:
+    name: Publish GitHub Release Assets
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-macos-sender, build-windows-receiver]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download macOS Zip
+        uses: actions/download-artifact@v4
+        with:
+          name: WirelessExtendedDisplay-macOS-arm64
+          path: release-assets
+
+      - name: Download Windows Zip
+        uses: actions/download-artifact@v4
+        with:
+          name: WirelessDisplayReceiver-Windows-x64
+          path: release-assets
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release-assets/WirelessExtendedDisplay-macOS-arm64.zip
+            release-assets/WirelessDisplayReceiver-Windows-x64.zip
+          generate_release_notes: true

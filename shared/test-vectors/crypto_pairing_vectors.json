@@ -1,0 +1,41 @@
+{
+  "description": "Cross-platform test vectors for signaling framing, nonce construction, PIN proof binding, and AVCC-to-Annex-B H.264 NALU conversion.",
+  "nonceVectors": [
+    {
+      "direction": "client_to_server",
+      "prefixHex": "43325300",
+      "sequence": 0,
+      "expectedNonceHex": "433253000000000000000000"
+    },
+    {
+      "direction": "client_to_server",
+      "prefixHex": "43325300",
+      "sequence": 258,
+      "expectedNonceHex": "433253000000000000000102"
+    },
+    {
+      "direction": "server_to_client",
+      "prefixHex": "53324300",
+      "sequence": 1,
+      "expectedNonceHex": "533243000000000000000001"
+    }
+  ],
+  "h264AvccToAnnexBVectors": [
+    {
+      "name": "idr_with_sps_pps",
+      "spsHex": "6764002aacd940780227e5c044000003000400000300f03c60c658",
+      "ppsHex": "68ebe3cb22c0",
+      "avccPayloadHex": "000000056588840033000000030605ff",
+      "isKeyframe": true,
+      "expectedAnnexBHex": "000000016764002aacd940780227e5c044000003000400000300f03c60c6580000000168ebe3cb22c0000000016588840033000000010605ff"
+    },
+    {
+      "name": "non_idr_p_slice",
+      "spsHex": "",
+      "ppsHex": "",
+      "avccPayloadHex": "00000006419a246c00ff",
+      "isKeyframe": false,
+      "expectedAnnexBHex": "00000001419a246c00ff"
+    }
+  ]
+}
