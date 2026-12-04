@@ -66,7 +66,7 @@ cd ../..
 cd apps\windows-receiver
 
 cmake -B ..\..\build\windows-x64 `
-  -G "Visual Studio 17 2022" -A x64 `
+  -A x64 `
   -DCMAKE_TOOLCHAIN_FILE="C:/vcpkg/scripts/buildsystems/vcpkg.cmake" `
   -DWD_BUILD_TESTS=ON
 

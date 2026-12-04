@@ -100,7 +100,7 @@ Requires Visual Studio 2022 (*Desktop development with C++* workload) and OpenSS
 git clone https://github.com/Khalid2907/macwin-monitor.git
 cd macwin-monitor
 
-cmake -B build\windows-x64 -G "Visual Studio 17 2022" -A x64 -DWD_BUILD_TESTS=ON apps\windows-receiver
+cmake -B build\windows-x64 -A x64 -DWD_BUILD_TESTS=ON apps\windows-receiver
 cmake --build build\windows-x64 --config Release --parallel
 
 .\build\windows-x64\Release\WirelessDisplayReceiver.exe
