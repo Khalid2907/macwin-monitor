@@ -89,8 +89,9 @@ if(WIN32)
 
     add_custom_command(TARGET WirelessDisplayReceiver POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/setup_windows_firewall.ps1"
             $<TARGET_RUNTIME_DLLS:WirelessDisplayReceiver>
-            $<TARGET_FILE_DIR:WirelessDisplayReceiver>
+            "$<TARGET_FILE_DIR:WirelessDisplayReceiver>"
         COMMAND_EXPAND_LISTS
     )
 endif()

@@ -54,7 +54,7 @@ jobs:
 
       - name: Compile Release Executable & Unit Tests
         run: |
-          cmake --build build/windows-x64 --config Release --parallel
+          cmake --build build/windows-x64 --config Release --target WirelessDisplayReceiver wd_receiver_queue_tests wd_security_vector_tests --parallel
 
       - name: Run C++20 Receiver CTest Suite
         run: |
